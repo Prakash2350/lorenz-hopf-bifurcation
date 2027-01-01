@@ -1,0 +1,54 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,booktabs}
+\usepackage[textwidth=438pt,textheight=632pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Prakash Pant},pdftitle={Subcritical Hopf bifurcation in the Lorenz equations}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\Liop}{\mathcal L}
+\newcommand{\pt}{\partial_t}
+\newcommand{\rr}{\bar r}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\title[Hopf bifurcation in the Lorenz equations]{Subcritical Hopf bifurcation in the Lorenz equations\\ by perturbation analysis}
+\author[P. Pant]{Prakash Pant}
+\dedicatory{Dedicated to Professor Jianke Yang,\\
+who taught me Advanced Differential Equations (MATH 5230)\\
+at the University of Vermont in the fall of 2026.}
+\keywords{Lorenz equations, Hopf bifurcation, multiple scales, unstable periodic orbits, Newton--CG method}
+\begin{document}
+\begin{abstract}
+We use perturbation analysis to derive the normal form of the
+subcritical Hopf bifurcation in the Lorenz equations. We first take
+$b=1$ and $\sigma=3$ and show that the fixed point
+$(2\sqrt5,2\sqrt5,20)$ undergoes a subcritical Hopf bifurcation at
+$r=21$. We then carry out the same analysis for general $b$ and
+$\sigma$ and show that whenever $b>0$ and $\sigma>b+1$, the
+coefficient of the cubic term in the radial amplitude equation in normal form is positive.
+Using the leading and second order solutions, we obtain an analytical
+approximation of the unstable limit cycle. We compare this prediction
+with the numerically computed limit cycle for $b=1$, $\sigma=3$ and
+also for the Lorenz parameters $b=8/3$, $\sigma=10$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{01-introduction}
+\newpage
+\input{02-special-case}
+\newpage
+\input{03-numerical-checks}
+\newpage
+\input{04-general-parameters}
+\newpage
+\input{05-cubic-coefficient}
+\newpage
+\input{06-lorenz-parameters}
+\newpage
+\input{07-explorations}
+\newpage
+\input{08-supercritical}
+\end{document}

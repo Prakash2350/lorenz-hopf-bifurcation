@@ -1,0 +1,203 @@
+
+\section{The sign of the cubic coefficient and the normal form}
+Before proceeding ahead, we would also like to determine the sign
+of $\beta$, as will be needed later. From \eqref{generalomega} and
+\eqref{hopf},
+\[
+ \omega^2=b(r_H+\sigma)
+ =b\left(\frac{\sigma(3+b+\sigma)}{\sigma-b-1}+\sigma\right)
+ =\frac{2b\sigma(\sigma+1)}{\sigma-b-1}.
+\]
+From \eqref{coeff} we have
+\[
+ \beta=-\frac1{2(H^2+\omega^2)}\left(E+\frac H\omega D\right).
+\]
+Using \eqref{ed} and collecting terms, we get
+\begin{equation}\label{grouped}
+\begin{split}
+ \beta=-\frac1{2(H^2+\omega^2)}\bigg[&
+ 2ac(H-3\sigma)
+ +\left\{H-3\sigma+\frac{\omega^2}{a^2}(2\sigma+2-H)\right\}ap\\
+ &+\left\{-\omega^2-3H\sigma+\frac{\omega^4}{a^2}
+            +\frac{2\omega^2}{a^2}H(\sigma+1)\right\}\frac{aq}{\omega}\\
+ &+\frac{H-3\sigma}{4}-\frac{\omega^2}{a^2}\frac{H+\sigma+1}{4}\bigg].
+\end{split}
+\end{equation}
+We are trying to eliminate $a$, since it depends on other more basic
+variables, so that we have fewer variables involved. We can use
+$H\omega^2=2\sigma a^2$ to get
+\[
+ \frac{\omega^2}{a^2}=\frac{2\sigma}{H},\qquad
+ ac=-\frac{\sigma+3b+1}{4H}=-\frac{3H-2\sigma-2}{4H}.
+\]
+Next, from \eqref{pq},
+\begin{align*}
+ ap&=\frac{H[(\sigma+1)\omega^2+3\sigma a^2]+2\omega^2(\omega^2+2a^2)}
+                {6\omega^2(H^2+4\omega^2)}\\
+   &=\frac{2\sigma H(\sigma+1)+H(3\sigma H+4\omega^2)+4\sigma\omega^2}
+                {12\sigma(H^2+4\omega^2)}\\
+   &=\frac{\sigma H(2\sigma+2+3H)+4\omega^2(H+\sigma)}
+                {12\sigma(H^2+4\omega^2)}.
+\end{align*}
+Lastly,
+\begin{align*}
+ q&=\frac{\omega^3(2\sigma+2-H)+a^2\omega(6\sigma-2H)}
+             {6a\omega^2(H^2+4\omega^2)}\\
+  &=\frac{2\sigma\omega(2\sigma+2-H)+H\omega(6\sigma-2H)}
+             {12a\sigma(H^2+4\omega^2)},\\
+ \frac{aq}{\omega}&=\frac{2\sigma(\sigma+1)+H(2\sigma-H)}
+                   {6\sigma(H^2+4\omega^2)}.
+\end{align*}
+
+Using these in \eqref{grouped} gives
+\begin{align*}
+ \beta=-\frac1{2(H^2+\omega^2)}\bigg[&
+ \frac{(3H-2\sigma-2)(3\sigma-H)}{2H}\\
+ &+\left\{H-3\sigma+\frac{2\sigma}H(2\sigma+2-H)\right\}
+       \frac{\sigma H(2\sigma+2+3H)+4\omega^2(H+\sigma)}
+            {12\sigma(H^2+4\omega^2)}\\
+ &+\left\{-\omega^2-3H\sigma+\frac{2\sigma\omega^2}H+4\sigma(\sigma+1)\right\}
+       \frac{2\sigma(\sigma+1)+H(2\sigma-H)}
+            {6\sigma(H^2+4\omega^2)}\\
+ &+\frac{H-3\sigma}4-\frac{2\sigma}H\frac{H+\sigma+1}4\bigg].
+\end{align*}
+Expanding and taking the common denominator, we get
+\begin{align*}
+ \beta={}&\frac{-1}{24\sigma H(H^2+\omega^2)(H^2+4\omega^2)}
+ \Big[3\sigma(H^2+4\omega^2)
+      \big(-5H^2+(17\sigma+4)H-14\sigma(\sigma+1)\big)\\
+ &\quad+H\big\{\sigma(-6H^2+9H^3)+\sigma^2(-33H^2+6H+24)
+                        +\sigma^3(6H+48)+24\sigma^4\\
+ &\hspace{52pt}+6\omega^2H^2+\omega^2\sigma(-24H+12)
+       +24\omega^2\sigma^2/H+24\omega^2\sigma^3/H\big\}\Big].
+\end{align*}
+Let us collect the terms with and without $\omega^2$ in the numerator.
+
+\subsection{Terms without \texorpdfstring{$\omega^2$}{omega squared}}
+We have
+\begin{align*}
+ &3\sigma H^2(-5H^2+17\sigma H+4H-14\sigma^2-14\sigma)
+                   +\sigma H^3(-6+9H)\\
+ &\quad+\sigma^2 H(-33H^2+6H+24)+\sigma^3 H(6H+48)+24\sigma^4H\\
+ &=-6\sigma H^4+6\sigma(3\sigma+1)H^3-36\sigma^2(\sigma+1)H^2
+           +24\sigma^2(\sigma+1)^2H\\
+ &=-6\sigma H\big[H^3-(3\sigma+1)H^2+6\sigma(\sigma+1)H
+                    -4\sigma(\sigma+1)^2\big]\\
+ &=-6\sigma H\big[H(H^2-2\sigma H+4\sigma(\sigma+1))\\
+ &\hspace{80pt}-(\sigma+1)(H^2-2\sigma H+4\sigma(\sigma+1))\big]\\
+ &=-6\sigma H(H^2-2\sigma H+4\sigma(\sigma+1))(H-(\sigma+1)).
+\end{align*}
+This factorization was suggested by AI (ChatGPT). But since $H=\sigma+b+1$,
+the last expression is
+\[
+ -6\sigma bH\big(H^2-2\sigma H+4\sigma(\sigma+1)\big).
+\]
+
+\subsection{Terms with \texorpdfstring{$\omega^2$}{omega squared}}
+The coefficient of $\omega^2$ is
+\begin{align*}
+ &12\sigma(-5H^2+17\sigma H+4H-14\sigma^2-14\sigma)
+   +6H^3+\sigma H(-24H+12)+24\sigma^2+24\sigma^3\\
+ &=6H^3-84\sigma H^2+H(204\sigma^2+60\sigma)-144\sigma^3-144\sigma^2\\
+ &=6\big[H^3-14\sigma H^2+(34\sigma+10)\sigma H-24\sigma^2(\sigma+1)\big].
+\end{align*}
+Thus,
+\[
+ \beta=\frac{\begin{gathered}
+ \sigma bH(H^2-2\sigma H+4\sigma(\sigma+1))\\
+ +\omega^2(-H^3+14\sigma H^2-(34\sigma+10)\sigma H+24\sigma^2(\sigma+1))
+ \end{gathered}}{4\sigma H(H^2+\omega^2)(H^2+4\omega^2)}.
+\]
+
+\subsection{Using the conditions on \texorpdfstring{$b$ and $\sigma$}{the parameters}}
+Recall the conditions we set initially for Hopf bifurcation,
+$b>0$ and $\sigma>b+1$. To be able to use the second condition,
+we define $d=\sigma-b-1>0$. Using $\omega^2=2b\sigma(\sigma+1)/d$
+we obtain
+\begin{equation}\label{betag}
+ \beta=b\left[\frac{\begin{gathered}
+ dH(H^2-2\sigma H+4\sigma(\sigma+1))\\
+ +2(\sigma+1)(-H^3+14\sigma H^2-(34\sigma+10)\sigma H+24\sigma^2(\sigma+1))
+ \end{gathered}}{4dH(H^2+\omega^2)(H^2+4\omega^2)}\right].
+\end{equation}
+Here, $\sigma$ and $H$ have to be greater than $1$, but $d$ and $b$
+only have to be greater than $0$ and can go as low as they want.
+Thus, to make it easier to determine the sign of $\beta$, we would
+prefer to write everything in terms of $d$ and $b$. We use
+\[
+ \sigma=d+b+1,\qquad H=\sigma+b+1=d+2b+2.
+\]
+Also, $4dH(H^2+\omega^2)(H^2+4\omega^2)>0$. Thus, we only need
+to look at the numerator. Substituting for $\sigma$ and $H$ and
+doing the algebra using Wolfram Alpha, we get
+\begin{align*}
+ &dH(H^2-2\sigma H+4\sigma(\sigma+1))\\
+ &\quad=3d^4+d^3(12b+16)+d^2(16b^2+44b+28)
+                 +d(8b^3+32b^2+40b+16)
+\end{align*}
+and
+\begin{align*}
+ &2(\sigma+1)(-H^3+14\sigma H^2-(34\sigma+10)\sigma H+24\sigma^2(\sigma+1))\\
+ &\quad=6d^4+d^3(6b+40)+d^2(4b^2+72b+96)
+              +d(12b^3+84b^2+168b+96)\\
+ &\qquad+8b^4+48b^3+104b^2+96b+32 .
+\end{align*}
+Thus,
+\begin{equation}\label{positive}
+ \beta=b\left[\frac{\begin{gathered}
+ 9d^4+d^3(18b+56)+d^2(20b^2+116b+124)\\
+ +d(20b^3+116b^2+208b+112)+8b^4+48b^3+104b^2+96b+32
+ \end{gathered}}{4dH(H^2+\omega^2)(H^2+4\omega^2)}\right].
+\end{equation}
+Now, here every term is positive for $b>0$, $d>0$.
+Hence, whenever $b>0$ and $\sigma>b+1$, we have $\beta>0$.
+
+\subsection{Normal form for general parameters}
+We return to \eqref{slow} and get back to the scale of the original
+variables, $\rr=\sqrt\mu\,R$, $T=\mu t$, $\theta=\omega t+\phi(T)$.
+We have
+\[
+ \frac{\partial}{\partial T}\left(\frac{\rr}{\sqrt\mu}\right)
+   =\alpha\left(\frac{\rr}{\sqrt\mu}\right)
+    +\beta\left(\frac{\rr}{\sqrt\mu}\right)^3,\qquad
+ \frac{\partial\phi}{\partial T}=\eta+\psi\frac{\rr^2}{\mu}.
+\]
+Thus,
+\begin{equation}\label{normal}
+ \boxed{\begin{aligned}
+ \frac{d\rr}{dt}&=\mu\alpha\rr+\beta\rr^3,\\
+ \frac{d\theta}{dt}&=(\omega+\mu\eta)+\psi\rr^2,
+ \end{aligned}}\qquad
+ \mu=r-r_H,\qquad r_H=\frac{\sigma(3+b+\sigma)}{\sigma-b-1}.
+\end{equation}
+Since $\beta>0$, the Hopf bifurcation of the fixed point
+$(\sqrt{b(r_H-1)},\sqrt{b(r_H-1)},r_H-1)$ is subcritical.
+
+The fixed points of the amplitude equation are obtained by solving
+$f(\rr)=\mu\alpha\rr+\beta\rr^3=0$. To determine their stability we use
+\[
+ \frac{df}{d\rr}=\mu\alpha+3\beta\rr^2.
+\]
+At $\rr=0$ we have $f'(0)=\mu\alpha$, which is negative for $\mu<0$
+and positive for $\mu>0$ since $\alpha>0$. For $\mu<0$ we also have
+\[
+ \rr^*=\sqrt{\frac{-\mu\alpha}{\beta}},\qquad
+ f'(\rr^*)=\mu\alpha+3\beta\left(\frac{-\mu\alpha}{\beta}\right)
+          =-2\mu\alpha>0 .
+\]
+Thus, for $r<r_H$ we have a stable fixed point surrounded by an
+unstable limit cycle of leading order amplitude $\rr^*$. For $r>r_H$
+we have an unstable fixed point.
+
+Let us use this general case to check the special case of $\sigma=3$,
+$b=1$, $r_H=21$. Then $H=5$, $d=1$, $\omega^2=24$. Using
+\eqref{coeff} and \eqref{betag}, we get
+\[
+ \alpha=\frac{1(3-1-1)}{2(24+25)}=\frac1{98},\qquad
+ \beta=\frac{1087}{118580}.
+\]
+Hence,
+\[
+ \frac{d\rr}{dt}=\frac{\mu}{98}\rr+\frac{1087}{118580}\rr^3,
+\]
+which is exactly what we obtained earlier in \eqref{normal3}.

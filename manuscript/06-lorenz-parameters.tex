@@ -1,0 +1,156 @@
+
+\section{Verification for the Lorenz parameters}
+Now, let us verify our general result for the Lorenz parameters. We take
+\[
+ \sigma=10,\qquad b=\frac83,\qquad
+ r_H=\frac{10(10+\frac83+3)}{10-\frac83-1}
+     =\frac{470}{19}\approx24.74 .
+\]
+At the Hopf bifurcation, the fixed point is
+\[
+ C_1=\left(\sqrt{\frac{3608}{57}},\sqrt{\frac{3608}{57}},\frac{451}{19}\right).
+\]
+In this case,
+\[
+ H=\sigma+b+1=\frac{41}3,\quad d=\sigma-b-1=\frac{19}3,\quad
+ \omega^2=\frac{2b\sigma(\sigma+1)}{\sigma-b-1}=\frac{1760}{19}.
+\]
+Substituting in \eqref{coeff} and \eqref{betag}, we obtain
+\[
+ \alpha=\frac{\frac83(10-\frac83-1)}
+ {2(\frac{1760}{19}+\frac{1681}9)}=\frac{1444}{47779},
+ \qquad \beta=\frac{721\,885\,962}{186\,684\,927\,761}.
+\]
+Thus, for the Lorenz parameters,
+\begin{equation}
+ \frac{d\rr}{dt}=\frac{1444}{47779}\mu\rr+
+       \frac{721\,885\,962}{186\,684\,927\,761}\rr^3.
+\end{equation}
+We have already proved using the general form that the bifurcation is
+subcritical and we can see here as well that $\beta>0$. The leading
+order amplitude of the unstable limit cycle is
+\[
+ \rr^*=\sqrt{\frac{-\mu\alpha}{\beta}}
+       =\sqrt{-\mu\times\frac{148\,475\,842}{18\,996\,999}}.
+\]
+
+\subsection{Approximation of the unstable limit cycle}
+For sufficiently small $\mu>0$, say $r=24.75$, a point near the
+fixed point will spiral out. An exception is the one-dimensional
+stable manifold which we saw as the exponentially decaying solution
+during perturbation analysis.
+
+For sufficiently small $\mu<0$, we first try to plot the unstable
+limit cycle. Say we choose $r_0=24.735<470/19$. Take
+\[
+ \mu_0=r_0-\frac{470}{19}<0,\qquad
+ \rr_0=\sqrt{-\mu_0\times\frac{148\,475\,842}{18\,996\,999}} .
+\]
+As $|\mu_0|\ll1$, we get a very close approximation to the unstable
+limit cycle using the leading and second order solutions. We already
+have $x_0,y_0,z_0$ from \eqref{gfirst} and
+\[
+ x_1=A_0+R^2(c+p\cos2\theta+q\sin2\theta).
+\]
+Here, as obtained earlier,
+\begin{align*}
+ A_0&=\frac{b}{2a},\qquad c=-\frac{\sigma+3b+1}{4aH},\qquad a=\sqrt{b(r_H-1)},\\
+ p&=\frac{-HF_c+2\omega F_s}{3\omega^2(H^2+4\omega^2)},\qquad
+ q=\frac{-2\omega F_c-HF_s}{3\omega^2(H^2+4\omega^2)},\\
+ F_c&=-\frac{(\sigma+1)\omega^2+3\sigma a^2}{2a},\qquad
+ F_s=\frac{\omega(\omega^2+2a^2)}{2a}.
+\end{align*}
+From \eqref{y1z1}, we have
+\[
+ y_1=x_1+\frac1\sigma\frac{\partial x_1}{\partial t},\qquad
+ z_1=-\frac1{a\sigma}\left(\frac{\partial^2 x_1}{\partial t^2}
+       +(\sigma+1)\frac{\partial x_1}{\partial t}\right)
+       +1-\frac{x_0z_0}a .
+\]
+Thus,
+\begin{align*}
+ y_1={}&A_0+R^2(c+p\cos2\theta+q\sin2\theta)\\
+       &+\frac{2\omega R^2}{\sigma}(-p\sin2\theta+q\cos2\theta)\\
+     ={}&A_0+R^2\left[c+\left(p+\frac{2\omega q}\sigma\right)\cos2\theta
+                    +\left(q-\frac{2\omega p}\sigma\right)\sin2\theta\right].
+\end{align*}
+Similarly,
+\begin{align*}
+ z_1={}&-\frac{R^2}{a\sigma}\big[-4\omega^2(p\cos2\theta+q\sin2\theta)
+      +2\omega(\sigma+1)(-p\sin2\theta+q\cos2\theta)\big]\\
+      &+1-\frac{R^2}{\sigma a^2}
+      \left(\omega^2\cos^2\theta+(\sigma+1)\omega\sin\theta\cos\theta\right)\\
+ ={}&1-\frac{R^2\omega^2}{2\sigma a^2}
+  +R^2\left(\frac{4\omega^2p}{a\sigma}-\frac{2(\sigma+1)\omega q}{a\sigma}
+            -\frac{\omega^2}{2\sigma a^2}\right)\cos2\theta\\
+ &+R^2\left(\frac{4\omega^2q}{a\sigma}+\frac{2(\sigma+1)\omega p}{a\sigma}
+            -\frac{(\sigma+1)\omega}{2\sigma a^2}\right)\sin2\theta .
+\end{align*}
+Finally, using $\rr_0$ in the leading and second order solutions gives
+\begin{equation}\label{orbit4}
+\begin{aligned}
+ x={}&\sqrt{b(r_H-1)}+\rr_0\cos\theta+\mu_0A_0\\
+ &+\rr_0^2(c+p\cos2\theta+q\sin2\theta)+O(|\mu_0|^{3/2}),\\
+ y={}&\sqrt{b(r_H-1)}+\rr_0\left(\cos\theta-\frac{\omega}\sigma\sin\theta\right) + \mu_0A_0 \\
+ &+\rr_0^2\left[c+\left(p+\frac{2\omega q}\sigma\right)\cos2\theta
+             +\left(q-\frac{2\omega p}\sigma\right)\sin2\theta\right]+O(|\mu_0|^{3/2}),\\
+ z={}&(r_H-1)+\frac{\rr_0}{\sigma a}
+        (\omega^2\cos\theta+(\sigma+1)\omega\sin\theta)
+        +\left(\mu_0-\frac{\rr_0^2\omega^2}{2\sigma a^2}\right)\\
+ &+\rr_0^2\left(\frac{4\omega^2p}{a\sigma}-\frac{2(\sigma+1)\omega q}{a\sigma}
+            -\frac{\omega^2}{2\sigma a^2}\right)\cos2\theta\\
+ &+\rr_0^2\left(\frac{4\omega^2q}{a\sigma}+\frac{2(\sigma+1)\omega p}{a\sigma}
+            -\frac{(\sigma+1)\omega}{2\sigma a^2}\right)\sin2\theta+O(|\mu_0|^{3/2}).
+\end{aligned}
+\end{equation}
+After plotting this approximation, we can test that points inside the
+limit cycle on the same two-dimensional manifold spiral into the fixed
+point whereas points outside the limit cycle on the same manifold spiral out.
+
+\subsection{Qualitative test}
+Take $\sigma=10$, $b=8/3$. We know that the fixed point is
+$(\sqrt{b(r-1)},\sqrt{b(r-1)},r-1)$ and the subcritical Hopf
+bifurcation is expected to happen at $r_H=470/19\approx24.74$.
+
+At $r=24.735$, the fixed point is approximately
+$(7.9557,7.9557,23.735)$. Thus, take the initial condition
+$(7.96,7.96,23.7)$ and see how it evolves. According to our
+prediction, we expect it to spiral into the fixed point.
+
+At $r=24.75$, the fixed point is approximately $(7.958,7.958,23.75)$.
+Again take the initial condition $(7.96,7.96,23.7)$. This time we
+expect it to spiral away.
+\clearpage
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.84\linewidth]{figures/p4-35a.png}\par\smallskip
+\includegraphics[width=.84\linewidth]{figures/p4-35b.png}
+\caption{Time evolution at $r=24.735$ (above) and $r=24.75$ (below).
+The red dot and the dotted lines indicate the expected equilibrium.}\label{p4time}
+\end{figure}
+
+In the first case, from the first three subplots of Figure~\ref{p4time},
+it is pretty clear we are converging to equilibrium. The fourth
+subplot also shows spiraling into the red dot. However, in the second
+case the trajectory of initial point oscillates around the equilibrium with
+increasing amplitude, getting repelled further and further each time.
+Suddenly, the trajectory gets into the strange attractor and gets trapped in the attractor.
+
+\clearpage
+\subsection{Quantitative test}
+Since the limit cycles are unstable, we again use Professor Yang's
+code to numerically determine the limit cycle. As in the case
+$b=1$, $\sigma=3$, the only changes we make in his code for computing
+the numerical limit cycle are to change the parameters. Next, we
+plot the analytical prediction of the unstable limit cycle obtained
+above and compare the two.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.88\linewidth]{figures/p4-38a.png}\par\medskip
+\includegraphics[width=.82\linewidth]{figures/p4-38b.png}
+\caption{Numerical and analytical predictions of the unstable limit
+cycle for $\sigma=10$, $b=8/3$ and $r=24.735$.}\label{p4orbit}
+\end{figure}
+
+The two predictions agree very closely for the Lorenz parameters as well.
+\clearpage

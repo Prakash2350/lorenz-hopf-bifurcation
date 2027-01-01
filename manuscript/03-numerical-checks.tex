@@ -1,0 +1,111 @@
+\clearpage
+
+\section{Numerical verification for \texorpdfstring{$b=1$ and $\sigma=3$}{b=1 and sigma=3}}
+\subsection{Analytical prediction of the unstable limit cycle}
+For a chosen $r_0<21$, take
+\[
+ \mu_0=r_0-21<0,\qquad \rr_0=\frac{11}{1087}\sqrt{-10870\mu_0}.
+\]
+For $|\mu_0|\ll1$, we get a close approximation to the unstable limit
+cycle using the leading and second order solutions from the perturbation
+analysis above. We had
+\[
+ \mu=r-21,\quad\tilde x=x-2\sqrt5,\quad\tilde y=y-2\sqrt5,\quad
+ \tilde z=z-20,
+\]
+\begin{align*}
+ \tilde x&=\sqrt\mu\,x_0(t,T)+\mu x_1(t,T)+\mu^{3/2}x_2(t,T)+\cdots,\\
+ \tilde y&=\sqrt\mu\,y_0(t,T)+\mu y_1(t,T)+\mu^{3/2}y_2(t,T)+\cdots,\\
+ \tilde z&=\sqrt\mu\,z_0(t,T)+\mu z_1(t,T)+\mu^{3/2}z_2(t,T)+\cdots,
+ \qquad T=\mu t .
+\end{align*}
+Substituting \eqref{first} and \eqref{second} in
+\eqref{expand}, we obtain
+\begin{equation}\label{orbit3}
+\begin{aligned}
+ x={}&2\sqrt5+\rr_0\cos\theta+\frac{\mu_0}{4\sqrt5}\\
+ &+\rr_0^2\left(-\frac{7\sqrt5}{200}+\frac{371\sqrt5}{14520}\cos2\theta
+       +\frac{29\sqrt{30}}{10890}\sin2\theta\right)+O(|\mu_0|^{3/2}),\\[3pt]
+ y={}&2\sqrt5+\rr_0\left(\cos\theta-\frac{\omega}{3}\sin\theta\right)
+      +\frac{\mu_0}{4\sqrt5}\\
+ &+\rr_0^2\left(-\frac{7\sqrt5}{200}+\frac{2041\sqrt5}{43560}\cos2\theta
+       -\frac{19\sqrt{30}}{605}\sin2\theta\right)+O(|\mu_0|^{3/2}),\\[3pt]
+ z={}&20+\rr_0\left(\frac4{\sqrt5}\cos\theta+
+          \frac{2\omega}{3\sqrt5}\sin\theta\right)+\mu_0\\
+ &+\rr_0^2\left(-\frac15+\frac{181}{1089}\cos2\theta
+               +\frac{16\sqrt6}{363}\sin2\theta\right)+O(|\mu_0|^{3/2}).
+\end{aligned}
+\end{equation}
+
+After plotting this approximation of the unstable limit cycle, we can
+test that the points inside the limit cycle on some two-dimensional
+manifold spiral into the fixed point $(\sqrt{r-1},\sqrt{r-1},r-1)$
+whereas the points outside the limit cycle spiral out.
+
+\subsection{Qualitative test}
+At $r=20.95$, the fixed point is
+$(\sqrt{19.95},\sqrt{19.95},19.95)\approx(4.4666,4.4666,19.95)$.
+We take the initial condition $(4.47,4.47,20)$ and see how it evolves.
+According to our prediction it should spiral into the fixed point.
+
+At $r=21.05$, the fixed point is
+$(\sqrt{20.05},\sqrt{20.05},20.05)\approx(4.4777,4.4777,20.05)$.
+We again take the same initial condition. This time we expect it to
+spiral away.
+\clearpage
+\begin{figure}[!ht]
+\centering\includegraphics[width=.488\linewidth]{figures/p3-25a.png}\hfill\includegraphics[width=.488\linewidth]{figures/p3-25b.png}
+\caption{Time evolution at $r=20.95$ (left) and $r=21.05$ (right).
+The red dotted lines indicate the expected equilibrium
+$(\sqrt{r-1},\sqrt{r-1},r-1)$.}\label{p3time}
+\end{figure}
+
+In the first case, from the first three subplots of
+Figure~\ref{p3time}, it is pretty clear that we are converging to
+equilibrium. The fourth subplot also shows spiraling into the red dot.
+
+However, in the second case, the initial point is just oscillating
+around the equilibrium with increasing amplitude, getting repelled
+further and further from equilibrium each time. Suddenly it gets into
+the strange attractor and gets trapped in the attractor. This is
+a three-dimensional phenomenon, not allowed in two dimensions by the
+Poincar\'e--Bendixson theorem for continuous systems.
+
+\subsection{Quantitative test}
+Since this is a subcritical Hopf bifurcation, the limit cycles are
+unstable. To numerically determine the unstable limit cycle, we need
+a more specialized numerical method than time evolution of an initial
+condition.
+
+We use the Newton--conjugate gradient (Newton--CG) method of
+Yang \cite{yang}. Professor Yang provided the MATLAB code for
+computing an unstable limit cycle in the Lorenz equations with $\sigma=10$, $b=8/3$ and $r=24$.
+This limit cycle is located below the subcritical Hopf bifurcation
+point $r_H\approx24.74$. The code plots the limit cycle, solution
+error versus number of CG iterations, and solution error versus time.
+
+The only changes I made in his code for computing the numerical
+limit cycle were changing the parameters to $\sigma=3$, $b=1$ and
+$r=20.95$. The code automatically adjusts $(x_c,y_c,z_c)$ and the
+initial periodic curve based on $(x_c,y_c,z_c)$.
+
+\clearpage
+Next, for the analytical prediction, we take
+\[
+ \mu_0=20.95-21,\qquad
+ \rr_0=\sqrt{\frac{-118580\mu_0}{98\times1087}},\qquad
+ \omega=2\sqrt6 .
+\]
+We also implement \eqref{orbit3} in his code and compare the numerical
+and analytical predictions of the unstable limit cycle.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.89\linewidth]{figures/p3-29a.png}\par\medskip
+\includegraphics[width=.488\linewidth]{figures/p3-29b.png}\hfill\includegraphics[width=.488\linewidth]{figures/p3-30a.png}
+\caption{Numerical and analytical predictions of the unstable limit
+cycle for $b=1$, $\sigma=3$ and $r=20.95$. The last two plots show
+the limit cycle from two different views.}\label{p3orbit}
+\end{figure}
+These results quantitatively verify the normal form for subcritical
+Hopf bifurcation that we obtained in \eqref{normal3}.
+\clearpage

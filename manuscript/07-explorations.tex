@@ -1,0 +1,205 @@
+
+\section{Some more examples}
+For $b>0$ and $\sigma>b+1$, we have obtained the normal form
+\[
+ \frac{d\rr}{dt}=\mu\alpha\rr+\beta\rr^3,\qquad
+ \frac{d\theta}{dt}=(\omega+\mu\eta)+\psi\rr^2 ,
+\]
+where
+\[
+ \alpha=\frac{b(\sigma-b-1)}{2(\omega^2+H^2)}>0,\qquad
+ \beta=-\frac{\omega E+HD}{2\omega(\omega^2+H^2)}>0.
+\]
+For a chosen $r=r_0$, take
+\[
+ \mu_0=r_0-r_H,\qquad \rr_0=\sqrt{\frac{-\mu_0\alpha}{\beta}},
+ \qquad a=\sqrt{b(r_H-1)}.
+\]
+The analytical approximation of the unstable limit cycle is
+\begin{equation}\label{orbit5}
+\begin{aligned}
+ x={}&a+\rr_0\cos\theta+\mu_0A_0\\
+ &+\rr_0^2(c+p\cos2\theta+q\sin2\theta)+O(|\mu_0|^{3/2}),\\
+ y={}&a+\rr_0\left(\cos\theta-\frac{\omega}\sigma\sin\theta\right)+\mu_0A_0\\
+ &+\rr_0^2\left[c+\left(p+\frac{2\omega q}\sigma\right)\cos2\theta
+             +\left(q-\frac{2\omega p}\sigma\right)\sin2\theta\right]+O(|\mu_0|^{3/2}),\\
+ z={}&(r_H-1)+\frac{\rr_0}{\sigma a}
+        (\omega^2\cos\theta+(\sigma+1)\omega\sin\theta)
+        +\left(\mu_0-\frac{\rr_0^2\omega^2}{2\sigma a^2}\right)\\
+ &+\rr_0^2\left(\frac{4\omega^2p}{a\sigma}-\frac{2(\sigma+1)\omega q}{a\sigma}
+            -\frac{\omega^2}{2\sigma a^2}\right)\cos2\theta\\
+ &+\rr_0^2\left(\frac{4\omega^2q}{a\sigma}+\frac{2(\sigma+1)\omega p}{a\sigma}
+            -\frac{(\sigma+1)\omega}{2\sigma a^2}\right)\sin2\theta+O(|\mu_0|^{3/2}).
+\end{aligned}
+\end{equation}
+
+\subsection{The golden ratio and \texorpdfstring{$e$}{e}}
+Take
+\[
+ b=\phi=\frac{1+\sqrt5}{2}\approx1.6180\ldots,\qquad
+ \sigma=e\approx2.71828\ldots .
+\]
+We can see that $b>0$ and $\sigma>b+1$. Thus, the condition for
+subcritical Hopf bifurcation of the fixed point $C_1$ is satisfied.
+
+\subsubsection*{Qualitative test}
+Take $\varepsilon$ and $\delta$ as small numbers. Take the initial
+condition as
+\begin{equation}\label{init5}
+ \left(\sqrt{b(r_H-1)}+\varepsilon,\sqrt{b(r_H-1)}-\varepsilon,r_H-1\right).
+\end{equation}
+Take (i) $r=r_H-\delta$ and (ii) $r=r_H+\delta$ and make the
+corresponding two plots by numerically evolving the initial condition
+through the Lorenz equations. Here $\varepsilon=0.01$ and $\delta=0.1$.
+\clearpage
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.70\linewidth]{figures/p5-06a.png}\par\smallskip
+\includegraphics[width=.70\linewidth]{figures/p5-06b.png}
+\caption{Time evolution for $b=\phi$, $\sigma=e$ below Hopf
+($r=198.828715$) and above Hopf ($r=199.028715$).}\label{gold}
+\end{figure}
+
+The figures are consistent with a subcritical Hopf bifurcation of
+$C_1$ at $r=r_H$. The interesting part is that, unlike the classical
+Lorenz parameters or the parameters $b=1$, $\sigma=3$, for $r>r_H$
+our trajectory approaches a very large (order of $10^2$) stable
+periodic orbit instead of a chaotic attractor.
+
+For $r<r_H$, the trajectory is spiraling into the stable fixed point.
+For $r>r_H$, the fixed point becomes unstable and the trajectory slowly
+spirals outward, eventually escaping the neighborhood of the fixed
+point. In the second plot of Figure~\ref{gold}, the fourth subplot
+only shows the limit set. From the first three subplots we can see
+that the trajectory slowly escapes the neighborhood of the fixed point,
+eventually getting attracted to the stable periodic orbit.
+
+Since all of our predictions are only in the neighborhood of the fixed
+point, we cannot tell from our analysis what happens to the trajectory
+after escaping that neighborhood.
+
+\clearpage
+\subsubsection*{Quantitative test}
+Next, we test the analytical prediction of the unstable limit cycle
+for $r<r_H$. In addition to getting $\rr_0=\sqrt{-\mu_0\alpha/\beta}$
+by setting $d\rr/dt=0$, we also get one more information, the period
+of the limit cycle. We have
+\[
+ \text{omega(\( \Omega\))}=\frac{d\theta}{dt}=(\omega+\mu_0\eta)+\psi\rr_0^2,\qquad
+ \text{period }(T)=\frac{2\pi}{\text{omega(\( \Omega \))}}
+       =\frac{2\pi}{(\omega+\mu_0\eta)+\psi\rr_0^2}.
+\]
+We can also compare this analytical prediction of the period with the
+numerically computed period in Professor Yang's code.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.78\linewidth]{figures/p5-09a.png}\par\smallskip
+\includegraphics[width=.42\linewidth]{figures/p5-09b.png}\par\smallskip
+\includegraphics[width=.70\linewidth]{figures/p5-10a.png}
+\caption{The unstable limit cycle and its period for $b=\phi$ and $\sigma=e$.}
+\end{figure}
+
+The analytical and numerical predictions of the unstable limit cycle
+and its period compare very well.
+
+\clearpage
+\subsubsection*{Comment}
+My guess is that this large stable limit cycle exists for large values
+of $r$. If so, it would still exist for $r$ just below $r_H$, but our
+trajectory went to the fixed point in its immediate neighborhood.
+If so, we have both an unstable limit cycle and a stable limit cycle
+for $r<r_H$.
+
+Here is a quick test of the conjecture that $b=\phi$ and $\sigma=e$
+are not special for giving a large stable limit cycle. We should get
+it whenever $r_H$ is large enough. Take
+\begin{align*}
+ b=1,\quad \sigma=2.05,\qquad r_H&=\frac{2.05(3+1+2.05)}{2.05-1-1}=248.05,\\
+ b=1,\quad \sigma=2.02,\qquad r_H&=\frac{2.02(3+1+2.02)}{2.02-1-1}=608.02.
+\end{align*}
+\begin{figure}[!ht]
+\centering\includegraphics[width=.488\linewidth]{figures/p5-10b.png}\hfill\includegraphics[width=.488\linewidth]{figures/p5-11a.png}
+\caption{Time evolution for $b=1$ with $\sigma=2.05$ (left)
+and $\sigma=2.02$ (right).}
+\end{figure}
+
+\subsection{The golden ratio and \texorpdfstring{$\pi$}{pi}}
+Take
+\[
+ b=\phi=\frac{1+\sqrt5}{2}\approx1.6180\ldots,\qquad
+ \sigma=\pi=\frac{C}{D}\approx3.14159\ldots .
+\]
+Again, $b>0$ and $\sigma>b+1$. Thus, the condition for subcritical
+Hopf bifurcation of $C_1$ is satisfied.
+
+\subsubsection*{Qualitative test}
+We take the same form of initial condition as in \eqref{init5}, with
+$\varepsilon=0.01$ and $\delta=0.2$, and make the two plots for
+$r=r_H-\delta$ and $r=r_H+\delta$.
+\clearpage
+\begin{figure}[!ht]
+\centering\includegraphics[width=.488\linewidth]{figures/p5-13a.png}\hfill\includegraphics[width=.488\linewidth]{figures/p5-13b.png}
+\caption{Time evolution for $b=\phi$, $\sigma=\pi$ at $r=46.361327$
+(left) and $r=46.761327$ (right).}
+\end{figure}
+
+The figures are consistent with a subcritical Hopf bifurcation of
+$C_1$ at $r=r_H$. Like in the case of the Lorenz parameters, for
+$r>r_H$ the trajectory first spirals out of the neighborhood of the
+fixed point and then goes to a strange attractor. For $r<r_H$,
+the trajectory spirals into the fixed point
+$(\sqrt{b(r-1)},\sqrt{b(r-1)},r-1)$ where $r=46.361327$.
+
+\subsubsection*{Quantitative test}
+For $r<r_H$, we test the analytical prediction of the unstable limit
+cycle and its period with the numerically obtained plot and value.
+\begin{figure}[!ht]
+\centering\includegraphics[width=.90\linewidth]{figures/p5-15a.png}
+\caption{Comparison of the unstable limit cycle and its period
+for $b=\phi$ and $\sigma=\pi$.}
+\end{figure}
+
+These results quantitatively verify the general analytical prediction
+of the unstable limit cycle and its period made using perturbation analysis.
+
+\clearpage
+\subsection{The case \texorpdfstring{$b=e$ and $\sigma=\pi$}{b=e and sigma=pi}}
+Here $b>0$ but $\sigma\not>b+1$. Thus, the condition for subcritical
+Hopf bifurcation that we derived is not satisfied. In this case,
+\[
+ r_H=\frac{\sigma(\sigma+b+3)}{\sigma-b-1}
+     =\frac{\pi(\pi+e+3)}{\pi-e-1}<0.
+\]
+But now, at $b=e$ and $\sigma=\pi$, the fixed point
+$C_1=(\sqrt{b(r-1)},\sqrt{b(r-1)},r-1)$ does not even exist at
+$r=r_H$ since $b(r_H-1)<0$. Thus, there is no chance of $C_1$
+undergoing a Hopf bifurcation.
+
+\subsection{The case \texorpdfstring{$b=\zeta(3)$ and $\sigma=\varpi$}{b=zeta(3) and sigma=varpi}}
+Take
+\[
+ b=\zeta(3)=\sum_{n=1}^{\infty}\frac1{n^3}\approx1.202\ldots,\qquad
+ \sigma=\varpi=2\int_0^1\frac{dx}{\sqrt{1-x^4}}.
+\]
+Here $\varpi=C/D$ for the Bernoulli lemniscate $r^2=a^2\cos(2\theta)$.
+Taking $y=x^4$, we get
+\[
+ \int_0^1(1-x^4)^{-1/2}\,dx
+ =\int_0^1(1-y)^{-1/2}\frac14y^{-3/4}\,dy
+ =\frac14\beta\left(\frac12,\frac14\right).
+\]
+Thus,
+\[
+ \varpi=\frac12\beta\left(\frac12,\frac14\right)
+       =\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}\approx2.622057\ldots .
+\]
+Again, $b>0$ and $\sigma>b+1$. It is pretty much the same explanation,
+reasoning and code as in the case $b=\phi$, $\sigma=\pi$. We only give
+the results here.
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[c]{.432\linewidth}\includegraphics[width=1\linewidth]{figures/p5-16a.png}\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}\includegraphics[width=1\linewidth]{figures/p5-16b.png}\end{minipage}
+\caption{Qualitative and quantitative tests for $b=\zeta(3)$ and $\sigma=\varpi$.}
+\end{figure}
+\clearpage

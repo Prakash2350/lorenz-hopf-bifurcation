@@ -1,0 +1,288 @@
+
+\section{Perturbation analysis for \texorpdfstring{$b=1$ and $\sigma=3$}{b=1 and sigma=3}}
+Our task is to show that the system
+\[
+ \frac{dx}{dt}=3(y-x),\qquad \frac{dy}{dt}=x(r-z)-y,\qquad
+ \frac{dz}{dt}=xy-z
+\]
+undergoes subcritical Hopf bifurcation at $r=21$,
+$(x^*,y^*,z^*)=(2\sqrt5,2\sqrt5,20)$. Introduce
+\[
+ \mu=r-21,\quad \tilde x=x-2\sqrt5,\quad
+ \tilde y=y-2\sqrt5,\quad \tilde z=z-20.
+\]
+Then,
+\begin{align*}
+ \frac{d\tilde x}{dt}&=3(\tilde y-\tilde x),\\
+ \frac{d\tilde y}{dt}
+ &=(\tilde x+2\sqrt5)(\mu-\tilde z+1)-(\tilde y+2\sqrt5)\\
+ &=\tilde x-\tilde y+2\sqrt5\mu-2\sqrt5\tilde z
+                  +\mu\tilde x-\tilde x\tilde z,\\
+ \frac{d\tilde z}{dt}
+ &=(\tilde x+2\sqrt5)(\tilde y+2\sqrt5)-(\tilde z+20)\\
+ &=\tilde x\tilde y+2\sqrt5(\tilde x+\tilde y)-\tilde z .
+\end{align*}
+Now, we consider the perturbation expansion
+\begin{equation}\label{expand}
+\begin{aligned}
+ \tilde x&=\sqrt\mu\,x_0(t,T)+\mu x_1(t,T)+\mu^{3/2}x_2(t,T)+\cdots,\\
+ \tilde y&=\sqrt\mu\,y_0(t,T)+\mu y_1(t,T)+\mu^{3/2}y_2(t,T)+\cdots,\\
+ \tilde z&=\sqrt\mu\,z_0(t,T)+\mu z_1(t,T)+\mu^{3/2}z_2(t,T)+\cdots,
+\end{aligned}
+\qquad T=\mu t .
+\end{equation}
+Thus,
+\[
+ \frac d{dt}=\frac\partial{\partial t}+\mu\frac\partial{\partial T}.
+\]
+Substituting \eqref{expand} in the equations for $\tilde x,\tilde y,\tilde z$
+and collecting terms of the same order, we get
+\begin{align}
+ O(\mu^{1/2})\quad&
+ \begin{cases}
+ x_{0t}-3(y_0-x_0)=0,\\
+ y_{0t}-x_0+y_0+2\sqrt5z_0=0,\\
+ z_{0t}-2\sqrt5(x_0+y_0)+z_0=0,
+ \end{cases}\label{s0}\\[4pt]
+ O(\mu)\quad&
+ \begin{cases}
+ x_{1t}-3(y_1-x_1)=0,\\
+ y_{1t}-x_1+y_1+2\sqrt5z_1=2\sqrt5-x_0z_0,\\
+ z_{1t}-2\sqrt5(x_1+y_1)+z_1=x_0y_0,
+ \end{cases}\label{s1}\\[4pt]
+ O(\mu^{3/2})\quad&
+ \begin{cases}
+ x_{2t}-3(y_2-x_2)=-x_{0T},\\
+ y_{2t}-x_2+y_2+2\sqrt5z_2=-y_{0T}+x_0-x_0z_1-x_1z_0,\\
+ z_{2t}-2\sqrt5(x_2+y_2)+z_2=-z_{0T}+x_0y_1+x_1y_0 .
+ \end{cases}\label{s2}
+\end{align}
+Here the subscripts $t$ and $T$ denote partial derivatives.
+
+\subsection{Terms of order \texorpdfstring{$\mu^{1/2}$}{one half}}
+We start by substituting $y_0$ in terms of $x_0$ from the first
+equation of \eqref{s0} in the second to obtain $z_0$ in terms of $x_0$.
+Then we plug these expressions for $y_0$ and $z_0$ in the third equation.
+We have
+\[
+ y_0=x_0+\frac13 x_{0t},\qquad
+ \frac13 x_{0tt}+\frac43 x_{0t}=-2\sqrt5 z_0 .
+\]
+Thus, $z_0=-(x_{0tt}+4x_{0t})/(6\sqrt5)$ and
+\[
+ -\frac{x_{0ttt}+4x_{0tt}}{6\sqrt5}
+ -2\sqrt5\left(2x_0+\frac13x_{0t}\right)
+ -\frac{x_{0tt}+4x_{0t}}{6\sqrt5}=0 .
+\]
+Hence,
+\[
+ x_{0ttt}+5x_{0tt}+24x_{0t}+120x_0=0.
+\]
+The characteristic equation is
+\[
+ \lambda^3+5\lambda^2+24\lambda+120
+ =(\lambda+5)(\lambda^2+24)=0.
+\]
+This gives $\lambda=-5,\ \pm i2\sqrt6$. Thus,
+\begin{align*}
+ x_0&=A(T)\cos(2\sqrt6\,t)+B(T)\sin(2\sqrt6\,t)+C(T)e^{-5t}\\
+    &=R(T)\cos(\omega t+\phi(T))+C(T)e^{-5t}.
+\end{align*}
+We can ignore $Ce^{-5t}$ since a resonant term coming from this
+decaying solution will not contribute to secularity. Thus, with
+$R=R(T)$, $\theta=\omega t+\phi(T)$ and $\omega=2\sqrt6$, we get
+\begin{equation}\label{first}
+\begin{aligned}
+ x_0&=R\cos\theta,\\
+ y_0&=R\left(\cos\theta-\frac{\omega}{3}\sin\theta\right),\\
+ z_0&=R\left(\frac4{\sqrt5}\cos\theta+
+                     \frac{2\omega}{3\sqrt5}\sin\theta\right).
+\end{aligned}
+\end{equation}
+
+\subsection{Terms of order \texorpdfstring{$\mu$}{one}}
+We again repeat the same procedure. From \eqref{s1},
+\begin{align*}
+ y_1&=x_1+\tfrac13 x_{1t},\\
+ 2\sqrt5 z_1&=-\tfrac13x_{1tt}-\tfrac43x_{1t}+2\sqrt5-x_0z_0,\\
+ z_1&=-\frac1{6\sqrt5}(x_{1tt}+4x_{1t})+1-\frac{x_0z_0}{2\sqrt5}.
+\end{align*}
+Substituting $y_1$ and $z_1$ in the third equation of \eqref{s1},
+we obtain
+\begin{align*}
+ x_{1ttt}+5x_{1tt}+24x_{1t}+120x_1
+ &=6\sqrt5(1-x_0y_0)-3\left(x_0z_0+\pt(x_0z_0)\right).
+\end{align*}
+Now, using \eqref{first}, the right hand side becomes
+\begin{align*}
+ &6\sqrt5+\frac{R^2}{\sqrt5}
+      (-42\cos^2\theta+32\omega\sin\theta\cos\theta-48\cos2\theta)\\
+ &\quad=6\sqrt5+\frac{R^2}{\sqrt5}
+      (-21-69\cos2\theta+16\omega\sin2\theta).
+\end{align*}
+We already know the oscillatory homogeneous solution from the previous
+order. Thus, we want to avoid sine and cosine terms of angular frequency
+$\omega$ in the right hand side to avoid secularity. But the only terms
+we have here are either constant terms or sine and cosine terms of
+angular frequency $2\omega$. Thus, there is no resonance at this order.
+
+We seek a particular solution of the form
+\[
+ x_1=P_0(T)+P(T)\cos2\theta+Q(T)\sin2\theta .
+\]
+Comparing the coefficients of $1$, $\sin2\theta$ and $\cos2\theta$,
+respectively, we get
+\begin{align*}
+ 120P_0&=6\sqrt5-\frac{21R^2}{\sqrt5},\\
+ 144\omega P-360Q&=\frac{16\omega R^2}{\sqrt5},\\
+ -360P-144\omega Q&=-\frac{69R^2}{\sqrt5}.
+\end{align*}
+Solving for $P$ and $Q$ gives
+\[
+ \begin{bmatrix}P\\Q\end{bmatrix}
+ =\frac1{121}\begin{bmatrix}2\omega&5\\-5&2\omega\end{bmatrix}
+ \begin{bmatrix}2\omega R^2/(9\sqrt5)\\23R^2/(24\sqrt5)\end{bmatrix}.
+\]
+The oscillatory homogeneous solution terms simply adjust $R$ and
+$\phi$, so we can absorb them into these quantities. Thus it suffices
+to have $x_1$ as a particular solution. Using the formulas for $y_1$
+and $z_1$ above and collecting the solutions, we obtain
+\begin{equation}\label{second}
+\begin{aligned}
+ x_1&=\frac1{4\sqrt5}+R^2\left(-\frac{7\sqrt5}{200}
+   +\frac{371\sqrt5}{14520}\cos2\theta+\frac{29\sqrt{30}}{10890}\sin2\theta\right),\\
+ y_1&=\frac1{4\sqrt5}+R^2\left(-\frac{7\sqrt5}{200}
+   +\frac{2041\sqrt5}{43560}\cos2\theta-\frac{19\sqrt{30}}{605}\sin2\theta\right),\\
+ z_1&=1+R^2\left(-\frac15+\frac{181}{1089}\cos2\theta
+                  +\frac{16\sqrt6}{363}\sin2\theta\right).
+\end{aligned}
+\end{equation}
+
+\subsection{Terms of order \texorpdfstring{$\mu^{3/2}$}{three halves}}
+Again, we eliminate $y_2$ and $z_2$ from the third equation of
+\eqref{s2}. From the first two equations,
+\begin{align*}
+ y_2&=x_2+\tfrac13x_{2t}+\tfrac13 x_{0T},\\
+ z_2&=-\frac1{2\sqrt5}(y_{2t}-x_2+y_2)
+        +\frac1{2\sqrt5}(-y_{0T}+x_0-x_0z_1-x_1z_0)\\
+    &=-\frac1{6\sqrt5}(x_{2tt}+4x_{2t})\\
+    &\quad+\frac1{2\sqrt5}\left(-\tfrac13x_{0tT}
+    -\tfrac13x_{0T}-y_{0T}+x_0-x_0z_1-x_1z_0\right).
+\end{align*}
+We substitute these in $z_{2t}-2\sqrt5(x_2+y_2)+z_2=-z_{0T}+x_0y_1+x_1y_0$.
+Using $y_0=x_0+x_{0t}/3$, $z_0=-(x_{0tt}+4x_{0t})/(6\sqrt5)$
+and $x_{0tt}=-24x_0$, we get
+\begin{equation}\label{specialthird}
+\begin{split}
+ x_{2ttt}+5x_{2tt}+24x_{2t}+120x_2
+ ={}&48x_{0T}-10x_{0tT}+3x_{0t}+3x_0\\
+ &-3\pt(x_0z_1+x_1z_0)-3(x_0z_1+x_1z_0)\\
+ &-6\sqrt5(x_0y_1+x_1y_0).
+\end{split}
+\end{equation}
+For the first four terms on the right hand side of \eqref{specialthird},
+we have, with primes denoting derivatives with respect to $T$,
+\begin{align*}
+ &48x_{0T}-10x_{0tT}+3x_{0t}+3x_0\\
+ &\quad=\sin\theta(-48R\phi'+10R'\omega-3R\omega)
+       +\cos\theta(48R'+10R\omega\phi'+3R).
+\end{align*}
+Substituting \eqref{first} and \eqref{second} in the remaining terms
+and combining everything, the right hand side is
+\begin{align*}
+ &\cos\theta\left(10R\omega\phi'+48R'-6R+\tfrac{24}{5}R^3\right)
+ +\sin\theta\left(-48R\phi'+10R'\omega+\omega R-\tfrac{13}{10}\omega R^3\right)\\
+ &\quad-\tfrac{14782}{1815}R^3\cos\theta\cos2\theta
+       +\tfrac{6881}{3630}\omega R^3\cos\theta\sin2\theta\\
+ &\quad+\tfrac{97}{110}\omega R^3\sin\theta\cos2\theta
+       +\tfrac{772}{165}R^3\sin\theta\sin2\theta .
+\end{align*}
+Now, we use the product-to-sum formulas
+\begin{equation}\label{trig}
+\begin{aligned}
+ \cos\theta\cos2\theta&=\tfrac12(\cos3\theta+\cos\theta),&
+ \cos\theta\sin2\theta&=\tfrac12(\sin3\theta+\sin\theta),\\
+ \sin\theta\cos2\theta&=\tfrac12(\sin3\theta-\sin\theta),&
+ \sin\theta\sin2\theta&=\tfrac12(\cos\theta-\cos3\theta).
+\end{aligned}
+\end{equation}
+Using these, we have
+\begin{align*}
+ &\cos\theta\left(10R\omega\phi'+48R'-6R+\tfrac{5567}{1815}R^3\right)\\
+ &\quad+\sin\theta\left(-48R\phi'+10R'\omega+\omega R-\tfrac{2879}{3630}\omega R^3\right)\\
+ &\quad-\tfrac{3879}{605}R^3\cos3\theta+\tfrac{5041}{3630}\omega R^3\sin3\theta.
+\end{align*}
+For suppression of resonance we set the coefficients of $\cos\theta$
+and $\sin\theta$ equal to zero. Then
+\[
+ \begin{bmatrix}10R\omega&48\\-48R&10\omega\end{bmatrix}
+ \begin{bmatrix}\phi'\\R'\end{bmatrix}
+ =\begin{bmatrix}6R-\frac{5567}{1815}R^3\\
+ -\omega R+\frac{2879}{3630}\omega R^3\end{bmatrix}.
+\]
+Solving for $\phi'$ and $R'$,
+\begin{align*}
+ \begin{bmatrix}\phi'\\R'\end{bmatrix}
+ &=\frac1{4704R}
+ \begin{bmatrix}10\omega&-48\\48R&10R\omega\end{bmatrix}
+ \begin{bmatrix}6R-\frac{5567}{1815}R^3\\
+ -\omega R+\frac{2879}{3630}\omega R^3\end{bmatrix}\\
+ &=\frac1{4704R}\begin{bmatrix}
+ 108\omega R-\frac{124766}{1815}\omega R^3\\
+ 48R^2+\frac{26088}{605}R^4
+ \end{bmatrix}.
+\end{align*}
+Thus,
+\[
+ \phi'=\frac9{392}\omega-\frac{62383}{4268880}\omega R^2,\qquad
+ R'=\frac1{98}R+\frac{1087}{118580}R^3.
+\]
+
+\subsection{Normal form}
+Now we get back to the scale of the original variables,
+\[
+ \rr=\sqrt\mu\,R,\qquad T=\mu t,\qquad \theta=\omega t+\phi(T).
+\]
+We have
+\begin{align*}
+ \frac{\partial}{\partial T}\left(\frac{\rr}{\sqrt\mu}\right)
+ &=\frac1{98}\frac{\rr}{\sqrt\mu}
+    +\frac{1087}{118580}\left(\frac{\rr}{\sqrt\mu}\right)^3,\\
+ \frac{\partial\phi}{\partial t}
+ &=\frac9{392}\omega\mu-\frac{62383}{4268880}\omega\rr^2 .
+\end{align*}
+Since $d\theta/dt=\omega+d\phi/dt$, we get
+\begin{equation}\label{normal3}
+ \boxed{\begin{aligned}
+ \frac{d\rr}{dt}&=\frac{\mu}{98}\rr+\frac{1087}{118580}\rr^3,\\
+ \frac{d\theta}{dt}&=\omega\left(1+\frac9{392}\mu\right)
+                   -\frac{62383}{4268880}\omega\rr^2,
+ \end{aligned}}\qquad \mu=r-21 .
+\end{equation}
+Here, since $1087/118580>0$, the Hopf bifurcation of the fixed point
+$(2\sqrt5,2\sqrt5,20)$ at $b=1$, $\sigma=3$, $r=21$ is subcritical.
+
+We plot the bifurcation diagram of $\mu$ versus $\rr$ by setting
+\[
+ \frac{d\rr}{dt}=\frac{\mu\rr}{98}+\frac{1087}{118580}\rr^3=0.
+\]
+\begin{figure}[!ht]
+\centering\includegraphics[width=.81\linewidth]{figures/p3-21a.png}
+\caption{Bifurcation diagram of $\mu$ versus $\rr$ for $b=1$, $\sigma=3$.}\label{diagram}
+\end{figure}
+Since the bifurcation is subcritical Hopf (or subcritical pitchfork in
+the $\rr$ variable), we know how to shade the diagram. We could also
+use the sign of $\partial f/\partial\rr$.
+
+From Figure~\ref{diagram}, we see that for $\mu<0$ ($r<21$), we have
+$\rr=0$ as a stable fixed point attracting nearby points, surrounded
+by an unstable limit cycle of radius
+\[
+ \rr=\sqrt{\frac{-\mu}{98}\frac{118580}{1087}}
+     =\frac{11}{1087}\sqrt{-10870\mu}.
+\]
+Points outside this limit cycle on some two-dimensional manifold will
+be repelled whereas points inside will spiral into $\rr=0$, i.e., the
+fixed point $(\sqrt{r-1},\sqrt{r-1},r-1)$. For $\mu>0$ ($r>21$),
+$\rr=0$ is unstable. Almost any nearby point will spiral outward, the
+exceptions being the fixed point and its one-dimensional stable manifold.

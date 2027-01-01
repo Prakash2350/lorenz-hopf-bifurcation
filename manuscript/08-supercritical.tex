@@ -1,0 +1,271 @@
+
+\section{A supercritical Hopf bifurcation}
+Despite how it turned out for $b=e$ and $\sigma=\pi$, there can
+actually be a Hopf bifurcation even when the condition $b>0$ and
+$\sigma>b+1$ is not satisfied. Going through the analysis in the
+beginning, we needed
+\begin{enumerate}
+ \item $a^2=b(r_H-1)>0$ for the nontrivial fixed point to exist,
+ \item $b\ne0$ for cancellation on both sides,
+ \item $\sigma\ne b+1$ for the denominator to be nonzero,
+ \item $\displaystyle\omega^2=b(r_H+\sigma)
+       =\frac{2\sigma b(r_H-1)}{\sigma+b+1}>0$.
+\end{enumerate}
+So, let us try to get parameters such that there is a Hopf bifurcation
+but subcriticality is not guaranteed.
+
+Take $\sigma=0.1$, $b=-0.5$. This fails both the $b>0$ condition
+and the $\sigma>b+1$ condition. We have
+\begin{align*}
+ r_H&=\frac{\sigma(3+b+\sigma)}{\sigma-b-1}=-0.65,\\
+ \omega^2&=b(r_H+\sigma)=(-0.5)(-0.65+0.1)=0.275>0 .
+\end{align*}
+We still have $b(r_H-1)>0$, $b\ne0$, $\sigma\ne b+1$ and
+$\omega^2>0$. So we should still have a Hopf bifurcation.
+Our perturbation analysis also holds as
+$H=\sigma+b+1=0.1-0.5+1=0.6>0$.
+
+In this case, $d=\sigma-b-1=0.1+0.5-1=-0.4$. From \eqref{betag},
+\[
+ \beta=(-0.5)\left[\frac{\begin{gathered}
+ (-0.4)(0.6)(0.6^2-2\times0.1\times0.6+4\times0.1\times1.1)\\
+ {}+2\times1.1\big(-0.6^3+14\times0.1\times0.6^2\\
+ {}-(13.4)\times0.1\times0.6+24\times0.1^2\times1.1\big)
+ \end{gathered}}{4\times(-0.4)\times0.6\times(0.6^2+0.275)(0.6^2+4\times0.275)}\right].
+\]
+Thus,
+\[
+ \beta=-\frac{7475}{18542}<0.
+\]
+We actually expect it to be a supercritical Hopf bifurcation.
+Let us find the sign of $\alpha$ as well.
+\[
+ \alpha=\frac{b(\sigma-b-1)}{2(\omega^2+H^2)}
+   =\frac{(-0.5)\times(-0.4)}{2(0.275+0.6^2)}=\frac{20}{127}>0.
+\]
+Since $\rr_0=\sqrt{-\mu_0\alpha/\beta}$, in this case we will have
+$\mu_0=r_0-r_H>0$ and hence we will need $r>r_H$ for this stable
+limit cycle to occur.
+
+\clearpage
+\subsection{Qualitative test}
+Just like before, take the initial condition as
+\[
+ \left(\sqrt{b(r_H-1)}+\varepsilon,\sqrt{b(r_H-1)}-\varepsilon,r_H-1\right)
+\]
+and take (i) $r=r_H-\delta$ and (ii) $r=r_H+\delta$. We take
+$\delta=0.2$ and make the corresponding two plots by numerically
+evolving the initial condition through the Lorenz equations.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.78\linewidth]{figures/p5-17a.png}\par\smallskip
+\includegraphics[width=.78\linewidth]{figures/p5-18a.png}
+\caption{Time evolution for $\sigma=0.1$, $b=-0.5$ below Hopf
+($r=-0.85$) and above Hopf ($r=-0.45$).}
+\end{figure}
+
+The figures are consistent with a supercritical Hopf bifurcation of
+$C_1$ at $r=r_H$. For $r<r_H$, the trajectory spirals into the fixed
+point $(\sqrt{b(r-1)},\sqrt{b(r-1)},r-1)$ and for $r>r_H$ the
+trajectory spirals into the nearby stable limit cycle.
+
+\clearpage
+\subsection{Quantitative test}
+For $r>r_H$, we test the analytical prediction of the stable limit
+cycle and its period with the numerically obtained plot and value.
+Here we changed the initial periodic curve for the Newton--CG method.
+Professor Yang's initial periodic curve was
+\[
+ \begin{aligned}
+ x&=x_c-2.5\cos(\tau+0.5),\\
+ y&=y_c+3\sin(\tau-0.4),\\
+ z&=z_c-4\cos(\tau-0.3).
+ \end{aligned}
+\]
+It was not converging to a limit cycle. This is likely because our
+limit cycle has a much smaller $\rr_0$ than the order of the initial
+guess here. In fact, since we have
+\[
+ \alpha=\frac{20}{127},\qquad \beta=-\frac{7475}{18542},\qquad
+ \mu_0= \delta = 0.01.
+\]
+Then,
+\[
+ \rr_0=\sqrt{\frac{-\mu_0\alpha}{\beta}}
+      =\sqrt{-0.01\times\frac{20}{127}\times
+                   \left(\frac{-18542}{7475}\right)}=0.062\ldots .
+\]
+This gave us our educated guess as
+\[
+ \begin{aligned}
+ x&=x_c-0.2\cos(\tau+0.5),\\
+ y&=y_c+0.2\sin(\tau-0.4),\\
+ z&=z_c-0.2\cos(\tau-0.3),
+ \end{aligned}
+\]
+which converged very closely to the analytical limit cycle.
+
+Note that this $\rr_0$ does not correspond to the limit cycle we saw
+on the previous page. In that one, $\mu_0= \delta = r-r_H=0.2$. We only
+decreased it now because the analytical prediction from perturbation
+analysis was not being accurate.
+\clearpage
+\begin{figure}[!ht]
+\centering\includegraphics[width=.98\linewidth]{figures/p5-20b.png}
+\caption{The stable limit cycle and its period for $b=-0.5$,
+$\sigma=0.1$ and $\mu_0=0.01$.}
+\end{figure}
+
+These results quantitatively verify the general analytical prediction
+of the stable limit cycle and its period made using perturbation
+analysis. Hence, we did both the qualitative test of verifying
+supercritical Hopf bifurcation at $C_1$ and the quantitative test
+of comparing the analytical prediction of the stable limit cycle.
+
+\clearpage
+\section{Conclusion and future work}
+
+We started off with the goal of showing that for $b=1$ and
+$\sigma=3$, the fixed point $C_1$ undergoes a subcritical Hopf
+bifurcation at $r=21$. In the process, we were able to generalize
+this result and show that whenever $b>0$ and $\sigma>b+1$, the
+Hopf bifurcation at
+\[
+ r_H=\frac{\sigma(3+b+\sigma)}{\sigma-b-1}
+\]
+is always subcritical. We also obtained an analytical approximation
+of the unstable limit cycle and its period using perturbation
+analysis and verified our predictions numerically.
+
+However, the example we considered in Section 8 actually generates
+some more questions. There, we took $b=-0.5$ and $\sigma=0.1$,
+violating both the conditions we had initially imposed, and
+obtained a supercritical Hopf bifurcation.
+
+Now, one might wonder what was so special about our choice of
+$\sigma=0.1$. Had we kept $b=-0.5$ and chosen some other value
+of $\sigma$ for which a Hopf bifurcation exists, would we still
+have obtained a supercritical Hopf bifurcation?
+
+To see how general this question actually is, let us go back to
+the conditions we needed for a Hopf bifurcation to occur. Recall
+that
+\[
+ a^2=b(r_H-1)=\frac{b}{d}(\sigma+1)H>0,
+ \qquad
+ \omega^2=b(r_H+\sigma)=\frac{2b}{d}\sigma(\sigma+1)>0,
+\]
+where
+\[
+ d=\sigma-b-1,\qquad H=\sigma+b+1.
+\]
+
+Now, say we restrict ourselves to $\sigma>0$. Then, for
+$\omega^2>0$, we need $b$ and $d$ to have the same sign.
+This gives us only two possible cases.
+
+\medskip
+\noindent
+\textbf{Case I.} If $b>0$, we need $d>0$, which implies
+$\sigma>b+1$. Also, $H=\sigma+b+1>0$, which automatically
+guarantees that $a^2>0$.
+
+\medskip
+\noindent
+\textbf{Case II.} If $b<0$, we need $d<0$, which implies
+$\sigma<b+1$. However, since we have restricted ourselves to
+$\sigma>0$, we need $b+1>0$ as well. Thus, $-1<b<0$.
+Again, $H=\sigma+(b+1)>0$, which guarantees that $a^2>0$.
+
+\medskip
+Thus, for $\sigma>0$, we have only two possible cases for a
+Hopf bifurcation of the fixed point $C_1$,
+\[
+ \boxed{
+ \begin{aligned}
+ \text{Case I:}\quad  &b>0,\qquad \sigma>b+1,\\
+ \text{Case II:}\quad &-1<b<0,\qquad 0<\sigma<b+1.
+ \end{aligned}
+ }
+\]
+Also, in both cases, we have
+\[
+ \alpha=\frac{bd}{2(\omega^2+H^2)}>0,
+\]
+and hence the crossing condition is satisfied.
+
+We have already taken care of the entirety of Case I in this
+paper. As for Case II, we have only looked at one particular
+example in Section 8.
+
+It would thus be interesting to see if, just like every choice
+of $b$ and $\sigma$ in Case I gives us a subcritical Hopf
+bifurcation, every choice of $b$ and $\sigma$ in Case II gives
+us a supercritical Hopf bifurcation. If this is not the case,
+can we determine exactly for what values of $b$ and $\sigma$
+in Case II we get a subcritical Hopf bifurcation and for what
+values we get a supercritical Hopf bifurcation?
+
+In fact, we have already done most of the perturbation analysis
+needed to answer this question. All that remains is to determine the sign of $\beta$ in
+\eqref{betag} under the conditions of Case II. Furthermore,
+if there are choices of $b$ and $\sigma$ for which $\beta=0$,
+it would be interesting to carry out our perturbation analysis
+to higher orders to see what happens in such cases.
+
+Answering these questions would complete our classification
+of the Hopf bifurcation of the fixed point $C_1$ in the Lorenz
+equations for $\sigma>0$.
+
+We leave these questions for future work.
+
+\medskip
+\noindent
+\textbf{Remark.} The results in this paper were derived independently.
+Upon completion of this work, we came across a paper by Pade, Rauh
+and Tsarouhas \cite{pade}, who had already established, using center
+manifold theory and the method of averaging, that the Hopf bifurcation
+in the Lorenz equations is always subcritical for $b>0$ and
+$\sigma>b+1$.
+
+We also subsequently came across the work of Algaba et al.\
+\cite{algaba}, who studied the Hopf bifurcations and their
+degeneracies in the Lorenz equations for arbitrary real parameters.
+
+
+\section*{Acknowledgment}
+This was a very beautiful journey that I took myself through.
+A lot of thanks to Professor Jianke Yang for guiding me in this
+journey, including the initial support when I almost thought it would
+be too hard for me to get started in deriving the normal form using
+perturbation analysis, and for his code to find periodic orbits.
+
+\begin{center}\includegraphics[width=.32\linewidth]{figures/p5-21a.png}\end{center}
+\begin{thebibliography}{1}
+\bibitem{lorenz}
+E.~N. Lorenz, \emph{Deterministic nonperiodic flow},
+J. Atmos. Sci. \textbf{20} (1963), no.~2, 130--141.
+
+\bibitem{yang}
+J.~Yang,
+\href{https://doi.org/10.1111/sapm.12071}{\emph{A numerical method for computing time-periodic solutions in dissipative wave systems}},
+Stud. Appl. Math. \textbf{134} (2015), no.~4, 420--455.
+
+\bibitem{pade}
+J.~Pade, A.~Rauh and G.~Tsarouhas,
+\href{https://doi.org/10.1016/0375-9601(86)90031-9}
+{\emph{Analytical investigation of the Hopf bifurcation
+in the Lorenz model}},
+Phys. Lett. A \textbf{115} (1986), no.~3, 93--96.
+
+\bibitem{algaba}
+A.~Algaba, M.~C. Dom\'inguez-Moreno, M.~Merino and
+A.~J. Rodr\'iguez-Luis,
+\href{https://doi.org/10.1007/s11071-014-1709-2}
+{\emph{Study of the Hopf bifurcation in the Lorenz,
+Chen and L\"u systems}},
+Nonlinear Dyn. \textbf{79} (2015), 885--902.
+
+
+
+\end{thebibliography}
