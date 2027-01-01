@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this material."
+title: "Subcritical Hopf bifurcation in the Lorenz equations by perturbation analysis"
+authors:
+  - family-names: Pant
+    given-names: Prakash
+url: "https://arxiv.org/abs/2612.49826"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Pant
+      given-names: Prakash
+  title: "Subcritical Hopf bifurcation in the Lorenz equations by perturbation analysis"
+  journal: "arXiv preprint arXiv:2612.49826"
+  year: 2026
+  doi: "10.48550/arXiv.2612.49826"
+  url: "https://arxiv.org/abs/2612.49826"
