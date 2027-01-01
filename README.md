@@ -4,27 +4,41 @@
 
 [Paper and MATLAB supplement](paper/lorenz-hopf.pdf) · [arXiv:2612.49826v1](https://arxiv.org/abs/2612.49826v1) · [DOI](https://doi.org/10.48550/arXiv.2612.49826)
 
-This work grew out of a project in Professor Jianke Yang’s Advanced Differential Equations course at the University of Vermont. We began with a question about $b=1$ and $\sigma=3$. Can we use perturbation analysis to show that the fixed point $(2\sqrt{5},2\sqrt{5},20)$ undergoes a **subcritical Hopf bifurcation** at $r=21$?
+A solution of the Lorenz equations can spiral toward an equilibrium, with each oscillation smaller than the last. As we vary one parameter, those oscillations can start to grow. Can a small, stable oscillation emerge as the equilibrium loses stability?
 
-## From one choice of parameters to the general case
+For the nonzero equilibria of the Lorenz equations with positive parameters, the answer is no. We use perturbation analysis to show that a small **unstable** periodic orbit exists just before the transition and shrinks to the equilibrium at the transition.
 
-For the Lorenz equations
+## The Lorenz equations
 
-$$
-\dot{x}=\sigma(y-x),\qquad \dot{y}=x(r-z)-y,\qquad \dot{z}=xy-bz,
-$$
-
-the linearization tells us where the nontrivial fixed points lose stability. To determine which side of the bifurcation contains a small periodic orbit and whether that orbit is stable, we need the nonlinear terms.
-
-In [Section 2](manuscript/02-special-case.tex), the method of multiple scales gives the radial amplitude equation
+The Lorenz equations describe how three variables $x$, $y$, and $z$ change with time $t$.
 
 $$
-\frac{d\bar r}{dt}=\frac{\mu}{98}\bar r+\frac{1087}{118580}\bar r^3,\qquad \mu=r-21.
+\frac{dx}{dt}=\sigma(y-x),\qquad
+\frac{dy}{dt}=x(r-z)-y,\qquad
+\frac{dz}{dt}=xy-bz.
 $$
 
-The cubic coefficient is positive. For $r$ just below $21$, a small unstable limit cycle surrounds the stable fixed point. As $r$ increases to $21$, this cycle shrinks to the fixed point.
+We hold the parameters $b$ and $\sigma$ fixed and vary $r$. An equilibrium, or fixed point, is a solution that stays constant in time, so all three derivatives vanish. Setting the right-hand sides to zero gives the origin and, when $b(r-1)>0$, two more fixed points related by symmetry. We study the one with positive $x$ and $y$,
 
-**Does the cubic coefficient stay positive for general $b$ and $\sigma$?** [Section 4](manuscript/04-general-parameters.tex) derives the amplitude and phase equations. The key step in [Section 5](manuscript/05-cubic-coefficient.tex) is to write $d=\sigma-b-1$. In equation (5.3), every term in the numerator of $\beta$ is then positive for $b>0$ and $d>0$, and so is the denominator. Thus the Hopf bifurcation at
+$$
+C_1(r)=\left(\sqrt{b(r-1)},\sqrt{b(r-1)},r-1\right).
+$$
+
+## The first example
+
+This project began in Professor Jianke Yang’s Advanced Differential Equations course at the University of Vermont. We first take $b=1$ and $\sigma=3$. Linearizing the equations about $C_1(r)$ shows that it loses stability at $r=21$. Substituting $r=21$ into the formula above gives $C_1(21)=(2\sqrt{5},2\sqrt{5},20)$.
+
+To find the nearby periodic orbit, we need the nonlinear terms. In [Section 2](manuscript/02-special-case.tex), we use the method of multiple scales to derive an equation for the amplitude $\bar r$ of small oscillations about the fixed point. Writing $\mu=r-21$, we obtain
+
+$$
+\frac{d\bar r}{dt}=\frac{\mu}{98}\bar r+\frac{1087}{118580}\bar r^3.
+$$
+
+For $r$ just below $21$, the linear term damps small oscillations while the cubic term amplifies them. The two terms balance at a positive amplitude. Slightly smaller oscillations decay, and slightly larger ones grow. The balance therefore corresponds to an **unstable periodic orbit**. As $r$ increases to $21$, the orbit shrinks to the fixed point. This is a **subcritical Hopf bifurcation**.
+
+## The general result
+
+Does the cubic coefficient remain positive when we change $b$ and $\sigma$? In [Section 4](manuscript/04-general-parameters.tex), we repeat the calculation for general parameters and denote the cubic coefficient by $\beta$. The key step in [Section 5](manuscript/05-cubic-coefficient.tex) is to write $d=\sigma-b-1$. In equation (5.3), every term in the numerator of $\beta$ is then positive for $b>0$ and $d>0$, and so is the denominator. Thus the Hopf bifurcation at
 
 $$
 r_H=\frac{\sigma(\sigma+b+3)}{\sigma-b-1}
