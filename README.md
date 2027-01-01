@@ -22,7 +22,7 @@ We show that for $b>0$ and $\sigma>b+1$, the fixed point $C_1$ undergoes a **sub
 
 $$
 r=r_H=\frac{\sigma(\sigma+b+3)}{\sigma-b-1}.
-$
+$$
 
 ## Perturbation analysis
 
